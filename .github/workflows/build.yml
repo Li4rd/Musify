@@ -12,6 +12,13 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+      - name: Generate dummy signing key
+        run: |
+          keytool -genkey -v -keystore android/app/key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias key -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          echo "storePassword=android" > android/key.properties
+          echo "keyPassword=android" >> android/key.properties
+          echo "keyAlias=key" >> android/key.properties
+          echo "storeFile=key.jks" >> android/key.properties
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter build apk --release --android-skip-build-dependency-validation
